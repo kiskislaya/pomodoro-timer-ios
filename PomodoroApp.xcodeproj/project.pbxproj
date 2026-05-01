@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		6E7B13422FA4FFB600933899 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 6E7B13412FA4FFB600933899 /* .gitignore */; };
+		6E7B13442FA500E600933899 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 6E7B13432FA500E600933899 /* README.md */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -35,6 +36,7 @@
 		6E4F08222FA4F96300DBB8E1 /* TimerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerViewModel.swift; sourceTree = "<group>"; };
 		6E4F08232FA4F97700DBB8E1 /* TimerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerState.swift; sourceTree = "<group>"; };
 		6E7B13412FA4FFB600933899 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		6E7B13432FA500E600933899 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -91,6 +93,7 @@
 				6E4F081E2FA4F8DD00DBB8E1 /* ViewModels */,
 				6E4F08202FA4F8F700DBB8E1 /* Models */,
 				6E7B13412FA4FFB600933899 /* .gitignore */,
+				6E7B13432FA500E600933899 /* README.md */,
 			);
 			sourceTree = "<group>";
 		};
@@ -248,6 +251,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6E7B13442FA500E600933899 /* README.md in Resources */,
 				6E7B13422FA4FFB600933899 /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
