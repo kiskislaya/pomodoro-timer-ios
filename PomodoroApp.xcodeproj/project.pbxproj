@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		6E7B13422FA4FFB600933899 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 6E7B13412FA4FFB600933899 /* .gitignore */; };
 		6E7B13442FA500E600933899 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 6E7B13432FA500E600933899 /* README.md */; };
+		6E7B13452FA50C5C00933899 /* TimerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E4F08222FA4F96300DBB8E1 /* TimerViewModel.swift */; };
+		6E7B13482FA50C6F00933899 /* TimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E4F08232FA4F97700DBB8E1 /* TimerState.swift */; };
+		6E7B13492FA50C7900933899 /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E4F08212FA4F94A00DBB8E1 /* TimerView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -277,6 +280,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6E7B13492FA50C7900933899 /* TimerView.swift in Sources */,
+				6E7B13482FA50C6F00933899 /* TimerState.swift in Sources */,
+				6E7B13452FA50C5C00933899 /* TimerViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
