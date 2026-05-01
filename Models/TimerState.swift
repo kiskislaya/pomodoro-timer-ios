@@ -12,7 +12,7 @@ enum TimerState {
 }
 
 enum SessionType {
-    case work
+    case focus
     case shortBreak
     case longBreak
 }
