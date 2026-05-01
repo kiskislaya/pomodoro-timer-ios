@@ -12,6 +12,51 @@ struct TimerView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             
+            DisclosureGroup("Settings") {
+                VStack(alignment: .leading, spacing: 8) {
+                    settingStepper(
+                        title: "Focus",
+                        value: $viewModel.focusDuration,
+                        range: 1...60,
+                        unit: "min"
+                    )
+                    .onChange(of: viewModel.focusDuration) {
+                        viewModel.updateRemainingTimeIfIdle()
+                    }
+
+                    settingStepper(
+                        title: "Short Break",
+                        value: $viewModel.shortBreakDuration,
+                        range: 1...30,
+                        unit: "min"
+                    )
+                    .onChange(of: viewModel.shortBreakDuration) {
+                        viewModel.updateRemainingTimeIfIdle()
+                    }
+
+                    settingStepper(
+                        title: "Long Break",
+                        value: $viewModel.longBreakDuration,
+                        range: 1...60,
+                        unit: "min"
+                    )
+                    .onChange(of: viewModel.longBreakDuration) {
+                        viewModel.updateRemainingTimeIfIdle()
+                    }
+
+                    settingStepper(
+                        title: "Long Break After",
+                        value: $viewModel.sessionsBeforeLongBreak,
+                        range: 2...8,
+                        unit: "focus"
+                    )
+                }
+                .padding(.top, 8)
+            }
+            .disabled(areSettingsDisabled)
+            .opacity(areSettingsDisabled ? 0.5 : 1)
+
+            
             Text(viewModel.formattedTime)
                 .font(.system(size: 64, weight: .bold, design: .rounded))
                 .monospacedDigit()
@@ -39,6 +84,22 @@ struct TimerView: View {
         .padding()
     }
     
+    private func settingStepper(
+        title: String,
+        value: Binding<Int>,
+        range: ClosedRange<Int>,
+        unit: String
+    ) -> some View {
+        Stepper(value: value, in: range) {
+            HStack {
+                Text(title)
+                Spacer()
+                Text("\(value.wrappedValue) \(unit)")
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+    
     private var sessionTitle: String {
         switch viewModel.sessionType {
         case .focus:
@@ -59,6 +120,10 @@ struct TimerView: View {
         case .paused:
             return "Paused"
         }
+    }
+    
+    private var areSettingsDisabled: Bool {
+        viewModel.state != .idle
     }
 }
 

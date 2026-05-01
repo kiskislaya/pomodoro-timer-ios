@@ -75,4 +75,17 @@ final class TimerViewModel : ObservableObject {
         }
         state = .running
     }
+    
+    func updateRemainingTimeIfIdle() {
+        if state == .idle {
+            switch sessionType {
+            case .focus:
+                remainingSeconds = focusDuration * 60
+            case .shortBreak:
+                remainingSeconds = shortBreakDuration * 60
+            case .longBreak:
+                remainingSeconds = longBreakDuration * 60
+            }
+        }
+    }
 }
