@@ -12,6 +12,26 @@ struct TimerView: View {
             Text(viewModel.formattedTime)
                 .font(.system(size: 64, weight: .bold, design: .rounded))
                 .monospacedDigit()
+            
+            HStack(spacing: 16) {
+                Button("Start") {
+                    viewModel.start()
+                }
+                
+                Button("Pause") {
+                    viewModel.pause()
+                }
+                
+                Button("Reset") {
+                    viewModel.reset()
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            
+            Text(stateTitle)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
         }
         .padding()
     }
@@ -24,6 +44,17 @@ struct TimerView: View {
             return "Short Break"
         case .longBreak:
             return "Long Break"
+        }
+    }
+    
+    private var stateTitle: String {
+        switch viewModel.state {
+        case .idle:
+            return "Idle"
+        case .running:
+            return "Running"
+        case .paused:
+            return "Paused"
         }
     }
 }

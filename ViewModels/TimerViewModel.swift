@@ -16,4 +16,20 @@ final class TimerViewModel : ObservableObject {
         
         return String(format: "%02d:%02d", minutes, seconds)
     }
+    
+    func start() {
+        state = .running
+    }
+    
+    func pause() {
+        if state == .running {
+            state = .paused
+        }
+    }
+    
+    func reset() {
+        state = .idle
+        sessionType = .focus
+        remainingSeconds = focusDuration * 60
+    }
 }
