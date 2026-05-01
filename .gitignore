@@ -1,0 +1,17 @@
+# Xcode
+.DS_Store
+xcuserdata/
+DerivedData/
+*.xcuserstate
+
+# Swift Package Manager
+.build/
+
+# CocoaPods, если вдруг появятся позже
+Pods/
+
+# Fastlane, если вдруг появится позже
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output/
