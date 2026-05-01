@@ -5,12 +5,14 @@ final class TimerViewModel : ObservableObject {
     
     @Published var state: TimerState = .idle
     @Published var sessionType: SessionType = .focus
+    @Published var completedFocusSessions: Int = 0
     
-    @Published var focusDuration: Int = 25
-    @Published var shortBreakDuration: Int = 5
-    @Published var longBreakDuration: Int = 15
+    @Published var focusDuration: Int = 1
+    @Published var shortBreakDuration: Int = 1
+    @Published var longBreakDuration: Int = 1
+    @Published var sessionsBeforeLongBreak: Int = 2
     
-    @Published var remainingSeconds: Int = 25 * 60
+    @Published var remainingSeconds: Int = 1 * 60
     
     var formattedTime: String {
         let minutes = remainingSeconds / 60
@@ -44,16 +46,33 @@ final class TimerViewModel : ObservableObject {
         state = .idle
         sessionType = .focus
         remainingSeconds = focusDuration * 60
+        completedFocusSessions = 0
     }
     
     private func tick() {
         if remainingSeconds > 0 {
             remainingSeconds -= 1
         } else {
-            timer?.invalidate()
-            timer = nil
-            state = .idle
+            moveToNextSession()
             return
         }
+    }
+    
+    private func moveToNextSession() {
+        switch sessionType {
+        case .focus:
+            completedFocusSessions += 1
+            if completedFocusSessions % sessionsBeforeLongBreak == 0 {
+                sessionType = .longBreak
+                remainingSeconds = longBreakDuration * 60
+            } else {
+                sessionType = .shortBreak
+                remainingSeconds = shortBreakDuration * 60
+            }
+        case .shortBreak, .longBreak:
+            sessionType = .focus
+            remainingSeconds = focusDuration * 60
+        }
+        state = .running
     }
 }

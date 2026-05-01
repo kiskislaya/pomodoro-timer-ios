@@ -8,6 +8,9 @@ struct TimerView: View {
             Text(sessionTitle)
                 .font(.title)
                 .fontWeight(.semibold)
+            Text("Focus sessions: \(viewModel.completedFocusSessions)/\(viewModel.sessionsBeforeLongBreak)")
+                .font(.caption)
+                .foregroundStyle(.secondary)
             
             Text(viewModel.formattedTime)
                 .font(.system(size: 64, weight: .bold, design: .rounded))
