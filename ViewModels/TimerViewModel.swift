@@ -1,4 +1,5 @@
 import Foundation
+import AudioToolbox
 
 final class TimerViewModel : ObservableObject {
     private var timer: Timer?
@@ -68,6 +69,14 @@ final class TimerViewModel : ObservableObject {
         completedFocusSessions = 0
     }
     
+    private func playBreakStartSound() {
+        AudioServicesPlaySystemSound(1009)
+    }
+    
+    private func playFocusStartSound() {
+        AudioServicesPlaySystemSound(1054)
+    }
+    
     private func tick() {
         if remainingSeconds > 0 {
             remainingSeconds -= 1
@@ -80,6 +89,8 @@ final class TimerViewModel : ObservableObject {
     private func moveToNextSession() {
         switch sessionType {
         case .focus:
+            playFocusStartSound()
+            
             completedFocusSessions += 1
             if completedFocusSessions % sessionsBeforeLongBreak == 0 {
                 sessionType = .longBreak
@@ -89,6 +100,8 @@ final class TimerViewModel : ObservableObject {
                 remainingSeconds = shortBreakDuration * 60
             }
         case .shortBreak, .longBreak:
+            playBreakStartSound()
+            
             sessionType = .focus
             remainingSeconds = focusDuration * 60
         }
