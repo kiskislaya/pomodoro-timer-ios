@@ -56,10 +56,13 @@ struct TimerView: View {
             .disabled(areSettingsDisabled)
             .opacity(areSettingsDisabled ? 0.5 : 1)
 
-            
-            Text(viewModel.formattedTime)
-                .font(.system(size: 64, weight: .bold, design: .rounded))
-                .monospacedDigit()
+            ZStack {
+                CircleProgressView(progress: viewModel.progress, trackColor: sessionColor)
+                
+                Text(viewModel.formattedTime)
+                    .font(.system(size: 64, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+            }
             
             HStack(spacing: 16) {
                 Button("Start") {
@@ -111,6 +114,17 @@ struct TimerView: View {
         }
     }
     
+    private var sessionColor: Color {
+        switch viewModel.sessionType {
+        case .focus:
+            return .blue
+        case .shortBreak:
+            return .yellow
+        case .longBreak:
+            return .green
+        }
+    }
+    
     private var stateTitle: String {
         switch viewModel.state {
         case .idle:
@@ -126,6 +140,7 @@ struct TimerView: View {
         viewModel.state != .idle
     }
 }
+
 
 #Preview {
     TimerView()

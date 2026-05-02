@@ -21,6 +21,25 @@ final class TimerViewModel : ObservableObject {
         return String(format: "%02d:%02d", minutes, seconds)
     }
     
+    var totalSeconds: Int {
+        switch sessionType {
+        case .focus:
+            return focusDuration * 60
+        case .shortBreak:
+            return shortBreakDuration * 60
+        case .longBreak:
+            return longBreakDuration * 60
+        }
+    }
+    
+    var progress: Double {
+        if totalSeconds > 0 {
+            return Double(remainingSeconds) / Double(totalSeconds)
+        } else {
+            return 0
+        }
+    }
+    
     func start() {
         if state != .running {
             state = .running

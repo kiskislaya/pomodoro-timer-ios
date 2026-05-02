@@ -16,3 +16,6 @@ Minimalist Pomodoro Timer app for iOS built with SwiftUI.
 - Swift
 - SwiftUI
 - MVVM
+
+## Future improvements:
+- Inline editing of session duration from the timer display

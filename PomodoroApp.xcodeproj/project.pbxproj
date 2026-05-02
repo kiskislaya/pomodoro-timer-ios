@@ -12,6 +12,7 @@
 		6E7B13452FA50C5C00933899 /* TimerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E4F08222FA4F96300DBB8E1 /* TimerViewModel.swift */; };
 		6E7B13482FA50C6F00933899 /* TimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E4F08232FA4F97700DBB8E1 /* TimerState.swift */; };
 		6E7B13492FA50C7900933899 /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E4F08212FA4F94A00DBB8E1 /* TimerView.swift */; };
+		6E7B134B2FA641B600933899 /* CircleProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E7B134A2FA641B400933899 /* CircleProgressView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,6 +41,7 @@
 		6E4F08232FA4F97700DBB8E1 /* TimerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerState.swift; sourceTree = "<group>"; };
 		6E7B13412FA4FFB600933899 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		6E7B13432FA500E600933899 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		6E7B134A2FA641B400933899 /* CircleProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleProgressView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -113,6 +115,7 @@
 		6E4F081C2FA4F8B100DBB8E1 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				6E7B134A2FA641B400933899 /* CircleProgressView.swift */,
 				6E4F08212FA4F94A00DBB8E1 /* TimerView.swift */,
 			);
 			path = Views;
@@ -282,6 +285,7 @@
 			files = (
 				6E7B13492FA50C7900933899 /* TimerView.swift in Sources */,
 				6E7B13482FA50C6F00933899 /* TimerState.swift in Sources */,
+				6E7B134B2FA641B600933899 /* CircleProgressView.swift in Sources */,
 				6E7B13452FA50C5C00933899 /* TimerViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
