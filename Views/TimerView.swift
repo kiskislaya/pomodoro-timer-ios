@@ -8,53 +8,10 @@ struct TimerView: View {
             Text(sessionTitle)
                 .font(.title)
                 .fontWeight(.semibold)
+                .foregroundStyle(sessionColor.opacity(1.5))
             Text("Focus sessions: \(viewModel.completedFocusSessions)/\(viewModel.sessionsBeforeLongBreak)")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            
-            DisclosureGroup("Settings") {
-                VStack(alignment: .leading, spacing: 8) {
-                    settingStepper(
-                        title: "Focus",
-                        value: $viewModel.focusDuration,
-                        range: 1...60,
-                        unit: "min"
-                    )
-                    .onChange(of: viewModel.focusDuration) {
-                        viewModel.updateRemainingTimeIfIdle()
-                    }
-
-                    settingStepper(
-                        title: "Short Break",
-                        value: $viewModel.shortBreakDuration,
-                        range: 1...30,
-                        unit: "min"
-                    )
-                    .onChange(of: viewModel.shortBreakDuration) {
-                        viewModel.updateRemainingTimeIfIdle()
-                    }
-
-                    settingStepper(
-                        title: "Long Break",
-                        value: $viewModel.longBreakDuration,
-                        range: 1...60,
-                        unit: "min"
-                    )
-                    .onChange(of: viewModel.longBreakDuration) {
-                        viewModel.updateRemainingTimeIfIdle()
-                    }
-
-                    settingStepper(
-                        title: "Long Break After",
-                        value: $viewModel.sessionsBeforeLongBreak,
-                        range: 2...8,
-                        unit: "focus"
-                    )
-                }
-                .padding(.top, 8)
-            }
-            .disabled(areSettingsDisabled)
-            .opacity(areSettingsDisabled ? 0.5 : 1)
+                .font(.title3)
+                .foregroundStyle(sessionColor.opacity(0.6))
 
             ZStack {
                 CircleProgressView(progress: viewModel.progress, trackColor: sessionColor)
@@ -62,6 +19,7 @@ struct TimerView: View {
                 Text(viewModel.formattedTime)
                     .font(.system(size: 64, weight: .bold, design: .rounded))
                     .monospacedDigit()
+                    .foregroundStyle(sessionColor)
             }
             
             HStack(spacing: 16) {
@@ -78,13 +36,55 @@ struct TimerView: View {
                 }
             }
             .buttonStyle(.borderedProminent)
+            .tint(sessionColor.opacity(0.7))
             
-            Text(stateTitle)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 8) {
+                settingStepper(
+                    title: "Focus",
+                    value: $viewModel.focusDuration,
+                    range: 1...60,
+                    unit: "min"
+                )
+                .onChange(of: viewModel.focusDuration) {
+                    viewModel.updateRemainingTimeIfIdle()
+                }
+                .foregroundStyle(sessionColor.opacity(2))
 
+                settingStepper(
+                    title: "Break",
+                    value: $viewModel.shortBreakDuration,
+                    range: 1...30,
+                    unit: "min"
+                )
+                .onChange(of: viewModel.shortBreakDuration) {
+                    viewModel.updateRemainingTimeIfIdle()
+                }
+                .foregroundColor(sessionColor.opacity(2))
+
+                settingStepper(
+                    title: "Long Break",
+                    value: $viewModel.longBreakDuration,
+                    range: 1...60,
+                    unit: "min"
+                )
+                .onChange(of: viewModel.longBreakDuration) {
+                    viewModel.updateRemainingTimeIfIdle()
+                }
+                .foregroundColor(sessionColor.opacity(2))
+
+                settingStepper(
+                    title: "Long Break After",
+                    value: $viewModel.sessionsBeforeLongBreak,
+                    range: 2...8,
+                    unit: "sessions"
+                )
+                .foregroundColor(sessionColor.opacity(2))
+            }
+            .padding(.top, 8)
         }
         .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(sessionColor.opacity(0.12))
     }
     
     private func settingStepper(
@@ -117,11 +117,11 @@ struct TimerView: View {
     private var sessionColor: Color {
         switch viewModel.sessionType {
         case .focus:
-            return .blue
+            return .cyan
         case .shortBreak:
-            return .yellow
+            return .indigo
         case .longBreak:
-            return .green
+            return .mint
         }
     }
     
